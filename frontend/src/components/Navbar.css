@@ -55,13 +55,21 @@
   font-size: 15px;
 }
 
-.navbar__links a {
+.navbar__links a,
+.navbar__links button {
   text-decoration: none;
   color: var(--white);
+  font-family: var(--sans);
+  font-size: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   transition: opacity 0.2s;
 }
 .navbar__links a:hover,
-.navbar__links a.active {
+.navbar__links a.active,
+.navbar__links button:hover {
   opacity: 0.8;
 }
 
@@ -69,6 +77,12 @@
   padding: 8px 18px;
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 999px;
+}
+
+.navbar__user {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 @media (max-width: 900px) {

@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { api } from '../lib/api';
 
+// Public contact form that posts a message to the backend for the property
+// owner to follow up on.
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState('idle');
 
+  // Submits the form, tracking idle/sending/sent/error state for feedback.
   async function handleSubmit(e) {
     e.preventDefault();
     setStatus('sending');

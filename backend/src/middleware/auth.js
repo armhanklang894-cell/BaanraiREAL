@@ -1,6 +1,9 @@
 import jwt from 'jsonwebtoken';
 import { pool } from '../db/pool.js';
 
+// Express middleware that verifies the Bearer JWT on the request, loads the
+// matching user from the database, rejects expired accounts, and attaches
+// the user to req.user for downstream route handlers to use.
 export async function requireAuth(req, res, next) {
   const header = req.headers.authorization;
   const token = header?.startsWith('Bearer ') ? header.slice(7) : null;

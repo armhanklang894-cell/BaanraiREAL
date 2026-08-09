@@ -8,6 +8,8 @@ import Contact from './pages/Contact';
 import Login from './pages/Login';
 import './App.css';
 
+// Top-level layout: renders the Navbar on every page and maps each route
+// to its page component. "/" redirects to "/home" since Home lives there.
 function App() {
   return (
     <>

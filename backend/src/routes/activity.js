@@ -3,6 +3,7 @@ import { pool } from '../db/pool.js';
 
 export const activityRouter = Router();
 
+// Lists every activity, alphabetically. Public - no auth required.
 activityRouter.get('/', async (_req, res) => {
   const { rows } = await pool.query(
     'SELECT id, name, description, price FROM activities ORDER BY name'
@@ -10,6 +11,7 @@ activityRouter.get('/', async (_req, res) => {
   res.json({ activities: rows });
 });
 
+// Fetches a single activity by id, or 404 if it doesn't exist.
 activityRouter.get('/:id', async (req, res) => {
   const { rows } = await pool.query(
     'SELECT id, name, description, price FROM activities WHERE id = $1',

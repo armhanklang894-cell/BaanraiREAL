@@ -4,6 +4,7 @@ import { requireAuth } from '../middleware/auth.js';
 
 export const bookingRouter = Router();
 
+// Lists the signed-in user's own activity bookings, soonest first.
 bookingRouter.get('/', requireAuth, async (req, res) => {
   const { rows } = await pool.query(
     `SELECT b.id, b.activity_id, a.name AS activity_name, b.booked_for, b.created_at
@@ -16,6 +17,7 @@ bookingRouter.get('/', requireAuth, async (req, res) => {
   res.json({ bookings: rows });
 });
 
+// Creates a new activity booking for the signed-in user.
 bookingRouter.post('/', requireAuth, async (req, res) => {
   const { activity_id, booked_for } = req.body;
   if (!activity_id || !booked_for) {

@@ -3,6 +3,7 @@ import { pool } from '../db/pool.js';
 
 export const contactRouter = Router();
 
+// Stores a message from the public Contact page form. No auth required.
 contactRouter.post('/', async (req, res) => {
   const { name, email, message } = req.body;
   if (!name || !email || !message) {

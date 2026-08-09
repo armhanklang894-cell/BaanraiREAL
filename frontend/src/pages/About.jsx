@@ -1,3 +1,4 @@
+// Static public page introducing the property. No data fetching.
 export default function About() {
   return (
     <section className="page">

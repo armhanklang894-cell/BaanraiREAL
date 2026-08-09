@@ -13,6 +13,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Simple liveness check used by the boot/deploy scripts to confirm the
+// server is up and accepting requests.
 app.get('/health', (_req, res) => res.json({ ok: true }));
 
 app.use('/api/auth', authRouter);
@@ -22,6 +24,8 @@ app.use('/api/activities', activityRouter);
 app.use('/api/rooms', roomRouter);
 app.use('/api/contact', contactRouter);
 
+// Catch-all error handler: logs any error thrown/rejected by a route
+// handler and responds with a generic 500 instead of leaking a stack trace.
 app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ error: 'Internal server error' });

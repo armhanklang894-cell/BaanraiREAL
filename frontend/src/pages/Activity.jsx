@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
 
+// Public page listing all on-site activities available to book.
 export default function Activity() {
   const [activities, setActivities] = useState([]);
   const [error, setError] = useState(null);
 
+  // Loads the activity list once on mount.
   useEffect(() => {
     api('/api/activities')
       .then((data) => setActivities(data.activities))

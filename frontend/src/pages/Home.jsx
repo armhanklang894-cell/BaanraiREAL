@@ -3,17 +3,23 @@ import { api } from '../lib/api';
 import DateRangePicker from '../components/DateRangePicker';
 import './Home.css';
 
+// Public landing page: full-bleed hero with a quick-search bar (dates +
+// guests) over the property photo, followed by a grid of available rooms
+// fetched from the API.
 export default function Home() {
   const [rooms, setRooms] = useState([]);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState({ checkIn: '', checkOut: '', guests: 2 });
 
+  // Loads the room list once on mount.
   useEffect(() => {
     api('/api/rooms')
       .then((data) => setRooms(data.rooms))
       .catch((err) => setError(err.message));
   }, []);
 
+  // Search doesn't hit the API yet (no date-based availability backend) -
+  // for now it just scrolls down to the rooms already loaded on the page.
   function handleSearch(e) {
     e.preventDefault();
     document.getElementById('rooms')?.scrollIntoView({ behavior: 'smooth' });
@@ -40,8 +46,12 @@ export default function Home() {
               <input
                 type="number"
                 min="1"
+                max="4"
                 value={search.guests}
-                onChange={(e) => setSearch({ ...search, guests: e.target.value })}
+                onChange={(e) => {
+                  const value = Math.min(4, Math.max(1, Number(e.target.value) || 1));
+                  setSearch({ ...search, guests: value });
+                }}
               />
             </label>
             <button type="submit">Search</button>

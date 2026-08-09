@@ -83,7 +83,7 @@
   border-bottom-color: var(--brand);
 }
 
-.search-bar button {
+.search-bar > button {
   background: var(--brand);
   color: var(--white);
   border: none;
@@ -93,7 +93,7 @@
   letter-spacing: 0.02em;
   transition: background 0.2s;
 }
-.search-bar button:hover {
+.search-bar > button:hover {
   background: var(--brand-hover);
 }
 

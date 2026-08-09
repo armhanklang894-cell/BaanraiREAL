@@ -21,8 +21,7 @@ export default function Navbar() {
   return (
     <header className={`navbar${solid ? ' navbar--solid' : ''}`}>
       <div className="navbar__brand">
-        <img
-          src="/images/logo.png"
+        <img src="/images/logo.png"
           alt=""
           className="navbar__logo"
           onError={(e) => {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
+import DateRangePicker from '../components/DateRangePicker';
 import './Home.css';
 
 export default function Home() {
@@ -29,22 +30,11 @@ export default function Home() {
           </div>
 
           <form className="search-bar" onSubmit={handleSearch}>
-            <label>
-              <span>Check-in</span>
-              <input
-                type="date"
-                value={search.checkIn}
-                onChange={(e) => setSearch({ ...search, checkIn: e.target.value })}
-              />
-            </label>
-            <label>
-              <span>Check-out</span>
-              <input
-                type="date"
-                value={search.checkOut}
-                onChange={(e) => setSearch({ ...search, checkOut: e.target.value })}
-              />
-            </label>
+            <DateRangePicker
+              checkIn={search.checkIn}
+              checkOut={search.checkOut}
+              onChange={(dates) => setSearch({ ...search, ...dates })}
+            />
             <label>
               <span>Guests</span>
               <input
